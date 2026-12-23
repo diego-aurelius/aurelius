@@ -1,0 +1,163 @@
+/* copied from finance @ b32a844: finance → aurelius */
+/* The paper look, after arxives: a masthead and edition line, one sheet per list with thin
+   lines between, italics only for what can be pressed. Loaded after style.css; the same file
+   in every app. Colours come from theme.css. */
+
+/* ---------------------------------------------------------------- masthead */
+
+.masthead {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: calc(14px + env(safe-area-inset-top)) 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 20px;
+}
+.masthead { view-transition-name: topbar; }
+.masthead-name { font-size: 30px; line-height: 1.15; text-decoration: none; }
+body.cooking .masthead { display: none; }
+body.cooking .content { padding-top: calc(14px + env(safe-area-inset-top)); }
+@media (max-width: 760px) { body:has(.stepper) .masthead-name { display: none; } } /* in the gym, the set comes first */
+.masthead .edition {
+    order: 3;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+    border-top: 3px double var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 5px 0;
+    font-size: 16px;
+}
+.edition-page { margin-inline-start: auto; text-align: right; }
+.masthead .nav { flex-wrap: wrap; justify-content: flex-end; }
+.masthead .nav a { font-style: italic; }
+.masthead .nav a.add { border: 0; padding: 4px 9px; margin: 0; }
+.masthead.home .masthead-name { font-size: 40px; }
+
+@media (max-width: 760px) {
+    .masthead { padding-inline: 16px; justify-content: center; }
+    .masthead .nav { display: none; }
+    .masthead-name { font-size: 26px; }
+    .masthead.home .masthead-name { font-size: 50px; line-height: 1.1; padding-top: 4px; }
+    .content { padding: 14px 16px; }
+}
+
+/* ---------------------------------------------------------------- tab bar */
+
+.tabbar a { font-style: italic; }
+@media (max-width: 760px) {
+    .tabbar a { font-size: 16px; }
+    .tabbar a.add { border: 0; background: none; box-shadow: none; font-style: normal; font-size: 34px; }
+}
+
+/* ---------------------------------------------------------------- headings: one left edge */
+
+.page-head { border: 0; margin: 6px 0 16px; padding: 0; text-align: left; }
+.page-head h1 { font-size: 30px; font-weight: 400; letter-spacing: 0; line-height: 1.2; }
+.page-head .figure { font-size: 46px; line-height: 1.15; }
+.page-head:has(form, .month-nav) .month-nav { justify-content: flex-start; }
+
+.section-title {
+    font-size: 17px;
+    font-weight: 400;
+    margin: 28px 0 12px;
+    padding-bottom: 4px;
+}
+.section-title .more { font-size: 16px; color: var(--ink); }
+
+/* ---------------------------------------------------------------- sheets */
+
+.content :is(.lines, .balances, .totals, .signals, .plain-lines, .tree) {
+    background: var(--mat);
+    border: 1px solid var(--mat-border);
+    box-shadow: 0 6px 18px var(--shadow);
+}
+.content .line { padding: 12px 16px; }
+.content .lines > li:not(.line):not(:has(> .line, > a, > details)) { padding: 12px 16px; border-bottom: 1px solid var(--hairline); }
+.content .lines > li:last-child,
+.content .lines > li:last-child > .line,
+.content .lines:not(:has(> li)) > .line:last-child { border-bottom: 0; }
+.content .balances { max-width: none; margin: 0 0 18px; }
+.content .balances a { padding: 11px 16px; }
+.content .totals { border-top: 1px solid var(--mat-border); padding: 12px 16px; margin: 0 0 12px; }
+.content .signals { list-style: none; padding: 0; }
+.content .signals li { padding: 11px 16px; }
+.content .signals li::before { content: none; }
+.content .signals li:last-child { border-bottom: 0; }
+.content .plain-lines > li { padding-inline: 16px; }
+.content .plain-lines > li:last-child { border-bottom: 0; }
+.content .tree > li { padding: 10px 16px; }
+.content .tree > li:last-child { border-bottom: 0; }
+/* a list already on a card doesn't get a second one */
+.content :is(.mat, .card) :is(.lines, .balances, .totals, .signals, .plain-lines, .tree) {
+    background: none; border: 0; box-shadow: none;
+}
+.content :is(.mat, .card) .line { padding-inline: 0; }
+
+/* the lists with shapes of their own */
+.content :is(.rows, .budget-bars, .goal-lines, .whatif, .tap-lines, section.day, .food-left) {
+    background: var(--mat);
+    border: 1px solid var(--mat-border);
+    box-shadow: 0 6px 18px var(--shadow);
+}
+.content :is(.rows, .tap-lines) > li,
+.content .budget-bars li,
+.content .whatif li,
+.content .goal-line a { padding-inline: 14px; }
+.content .budget-bars li.sub { padding-left: 32px; }
+.content :is(.rows, .budget-bars, .goal-lines, .tap-lines) > li:last-child { border-bottom: 0; }
+.content section.day { padding: 8px 12px; }
+.content section.day:empty { display: none; }
+.content .food-left { padding: 12px 16px; margin-bottom: 14px; }
+.content .lines:empty { display: none; }
+.content .empty { text-align: left; padding: 14px 0; }
+
+.day-head { padding-inline: 0; margin: 22px 0 10px; }
+
+/* ---------------------------------------------------------------- italics only for what can be pressed
+   Everything stands upright except links, buttons, summaries and what an author slanted:
+   quotes, book titles, emphasis. */
+
+.content :not(a, button, summary, em, i, cite, blockquote, blockquote *, .quote, .quote *, .book-title,
+              .book-title *, .meditation, .meditation *, .line-main.italic, .link, .more, .suggest *),
+.timer-bar *, .rest-bar *,
+.footer { font-style: normal; }
+.content :is(input, textarea)::placeholder { font-style: normal; }
+/* what is only planned stays apart: dimmer, not slanted */
+.content .line.planned .line-main { color: var(--ink-dim); }
+.content :is(.link, a.more), .footer a { font-style: italic; }
+.content .link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 4px; }
+
+/* ---------------------------------------------------------------- small things */
+
+.tag { display: inline-block; white-space: nowrap; font-size: 14px; letter-spacing: 0; text-transform: none; border: 0; padding: 0; vertical-align: 0; }
+
+.flashes li,
+.plan-warning.calm {
+    border: 1px solid var(--mat-border);
+    background: var(--mat);
+    box-shadow: 0 6px 18px var(--shadow);
+    padding: 12px 16px;
+}
+
+.footer { border-top-width: 1px; margin-top: 34px; }
+.the-end a { display: block; margin-top: 4px; }
+.the-end { text-align: center; color: var(--ink-dim); border-top: 1px solid var(--rule); margin: 30px 0 0; padding-top: 12px; }
+
+/* ---------------------------------------------------------------- wide screens */
+
+@media (min-width: 1000px) {
+    body:has(.content > .overview) :is(.masthead, .content) { max-width: 1040px; }
+    .content > .overview { columns: 2; column-gap: 28px; }
+    .content .overview .stats { grid-template-columns: repeat(2, 1fr); }
+    .content > .overview > .page-head { column-span: all; }
+    .content > .overview > * { break-inside: avoid; }
+    .content > .overview > h2 { break-after: avoid; margin-top: 0; }
+    .content > .overview > :not(h2) { margin-bottom: 24px; }
+}
+
+@media (max-width: 400px) { .tabbar a { font-size: 15px; } }
